@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { babyGrowthAtWeek } from './babyGrowth';
+import { advanceManualGestation } from './gestationClock';
 import doctorLogo from './assets/logo-doctor-cropped.png';
 import { Appointments, Symptoms, Labor, Diets } from './sections';
 import Emergency from './Emergency';
@@ -8,8 +9,9 @@ import './sections.css';
 
 const KEY = 'calcData';
 const DAY = 86400000;
-const SHARE_URL = 'https://dralexmercado.com.mx/calculadora';
+const SHARE_URL = 'https://dralexmercado.com.mx/calculadora/?v=3';
 const APPOINTMENT_URL = 'https://wa.me/528446001824?text=Hola%20Dr.%20Alex%20Mercado%2C%20me%20gustar%C3%ADa%20reservar%20una%20cita.';
+const DoctorTracker = lazy(() => import('./DoctorTracker.jsx'));
 
 function parseDate(value) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value || '')) return null;
@@ -25,7 +27,7 @@ function todayValue() { const now = new Date(); return [now.getFullYear(), Strin
 function saved() { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch { return {}; } }
 const initial = saved();
 
-export default function App() {
+function PatientApp() {
   const [mode, setMode] = useState(['fur', 'us', 'manual'].includes(initial.mode) ? initial.mode : 'fur');
   const [fur, setFur] = useState(initial.fur || '');
   const [usDate, setUsDate] = useState(initial.usDate || '');
@@ -33,14 +35,25 @@ export default function App() {
   const [usDays, setUsDays] = useState(initial.usDays || '');
   const [manualWeeks, setManualWeeks] = useState(initial.manualWeeks ?? '');
   const [manualDays, setManualDays] = useState(initial.manualDays ?? '');
+  const [manualReferenceDate, setManualReferenceDate] = useState(initial.manualReferenceDate || '');
+  const [needsManualReset, setNeedsManualReset] = useState(initial.manualWeeks !== undefined && !initial.manualReferenceDate);
+  const [today, setToday] = useState(todayValue);
   const [shareStatus, setShareStatus] = useState('');
   const [activeSection, setActiveSection] = useState(() => window.location.hash === '#urgencias' ? 'urgencias' : 'inicio');
-  const today = todayValue();
+  useEffect(() => {
+    const refresh = () => setToday(todayValue());
+    const onVisibility = () => { if (!document.hidden) refresh(); };
+    const timer = window.setInterval(refresh, 30000);
+    document.addEventListener('visibilitychange', onVisibility);
+    window.addEventListener('focus', refresh);
+    window.addEventListener('pageshow', refresh);
+    return () => { window.clearInterval(timer); document.removeEventListener('visibilitychange', onVisibility); window.removeEventListener('focus', refresh); window.removeEventListener('pageshow', refresh); };
+  }, []);
 
   useEffect(() => {
-    try { localStorage.setItem(KEY, JSON.stringify({ mode, fur, usDate, usWeeks, usDays, manualWeeks, manualDays })); }
+    try { localStorage.setItem(KEY, JSON.stringify({ mode, fur, usDate, usWeeks, usDays, manualWeeks, manualDays, manualReferenceDate })); }
     catch { /* El cálculo también funciona si no se puede guardar. */ }
-  }, [mode, fur, usDate, usWeeks, usDays, manualWeeks, manualDays]);
+  }, [mode, fur, usDate, usWeeks, usDays, manualWeeks, manualDays, manualReferenceDate]);
 
   useEffect(() => {
     const onHashChange = () => setActiveSection(window.location.hash === '#urgencias' ? 'urgencias' : 'inicio');
@@ -58,6 +71,7 @@ export default function App() {
     }
     if (mode === 'manual') {
       if (manualWeeks === '') return manualDays === '' ? '' : 'Ingresa tus semanas.';
+      if (!manualReferenceDate) return 'Vuelve a ingresar tus semanas para iniciar el conteo diario.';
       const weeks = Number(manualWeeks), days = manualDays === '' ? 0 : Number(manualDays);
       if (!Number.isInteger(weeks) || weeks < 0 || weeks > 42 || !Number.isInteger(days) || days < 0 || days > 6) return 'Usa 0–42 semanas y 0–6 días.';
       return '';
@@ -69,23 +83,23 @@ export default function App() {
     if (!Number.isInteger(weeks) || weeks < 0 || weeks > 42 || !Number.isInteger(days) || days < 0 || days > 6) return 'Usa 0–42 semanas y 0–6 días.';
     if (weeks * 7 + days + daysBetween(parseDate(usDate), new Date()) > 308) return 'Datos fuera de rango. Revísalos.';
     return '';
-  }, [mode, fur, usDate, usWeeks, usDays, manualWeeks, manualDays, today]);
+  }, [mode, fur, usDate, usWeeks, usDays, manualWeeks, manualDays, manualReferenceDate, today]);
 
   const result = useMemo(() => {
     if (error) return null;
     if (mode === 'manual') {
       if (manualWeeks === '') return null;
-      const weeks = Number(manualWeeks), days = Number(manualDays || 0);
+      const { weeks, days } = advanceManualGestation(manualWeeks, manualDays || 0, manualReferenceDate, today);
       return { weeks, days, due: addDays(parseDate(today), 280 - weeks * 7 - days), manual: true };
     }
     let base;
     if (mode === 'fur' && fur) base = parseDate(fur);
     if (mode === 'us' && usDate && usWeeks !== '') base = addDays(parseDate(usDate), -(Number(usWeeks) * 7 + Number(usDays || 0)));
     if (!base) return null;
-    const total = daysBetween(base, new Date());
+    const total = daysBetween(base, parseDate(today));
     if (total < 0 || total > 308) return null;
     return { weeks: Math.floor(total / 7), days: total % 7, due: addDays(base, 280) };
-  }, [mode, fur, usDate, usWeeks, usDays, manualWeeks, manualDays, today, error]);
+  }, [mode, fur, usDate, usWeeks, usDays, manualWeeks, manualDays, manualReferenceDate, today, error]);
   const growth = result ? babyGrowthAtWeek(result.weeks, result.days) : null;
 
   async function shareCalculator() {
@@ -113,7 +127,7 @@ export default function App() {
     window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}${key === 'urgencias' ? '#urgencias' : ''}`);
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
-  return <div className="app-shell">
+  return <div className={`app-shell${activeSection === 'inicio' ? ' calculator-home' : ''}`}>
     <header className="brand-bar"><div className="wrap brand-inner"><img src={doctorLogo} alt="Dr. Alex Mercado · Ginecología, obstetricia y colposcopía" /><a className="booking-button" href={APPOINTMENT_URL} target="_blank" rel="noreferrer">Reservar una cita ↗</a></div></header>
     <nav className="app-nav" aria-label="Secciones de la app"><div className="app-nav-inner">{sections.map(section => <button key={section.key} type="button" className={`${activeSection === section.key ? 'active' : ''} ${section.key === 'urgencias' ? 'urgent-nav-button' : ''}`} aria-current={activeSection === section.key ? 'page' : undefined} onClick={() => selectSection(section.key)}><span aria-hidden="true">{section.icon}</span><small>{section.label}</small></button>)}</div></nav>
     <main className="wrap main-content">
@@ -133,7 +147,7 @@ export default function App() {
           </div>
           {mode === 'fur' && <div className="fields"><label htmlFor="fur">Primer día de tu última regla</label><input id="fur" type="date" max={today} value={fur} onChange={event => setFur(event.target.value)} /></div>}
           {mode === 'us' && <div className="fields"><label htmlFor="us-date">Fecha del ultrasonido</label><input id="us-date" type="date" max={today} value={usDate} onChange={event => setUsDate(event.target.value)} /><div className="field-pair"><div><label htmlFor="us-weeks">Semanas</label><input id="us-weeks" type="number" inputMode="numeric" min="0" max="42" placeholder="12" value={usWeeks} onChange={event => setUsWeeks(event.target.value)} /></div><div><label htmlFor="us-days">Días</label><input id="us-days" type="number" inputMode="numeric" min="0" max="6" placeholder="3" value={usDays} onChange={event => setUsDays(event.target.value)} /></div></div></div>}
-          {mode === 'manual' && <div className="fields"><p className="manual-prompt">¿Cuántas semanas tienes hoy?</p><div className="field-pair manual-pair"><div><label htmlFor="manual-weeks">Semanas</label><input id="manual-weeks" type="number" inputMode="numeric" min="0" max="42" placeholder="Ej. 20" value={manualWeeks} onChange={event => setManualWeeks(event.target.value)} /></div><div><label htmlFor="manual-days">Días</label><input id="manual-days" type="number" inputMode="numeric" min="0" max="6" placeholder="0" value={manualDays} onChange={event => setManualDays(event.target.value)} /></div></div></div>}
+          {mode === 'manual' && <div className="fields"><p className="manual-prompt">¿Cuántas semanas tienes hoy?</p>{needsManualReset && <p role="status">Si ya habías usado este cálculo, vuelve a escribir tus semanas y días de hoy para iniciar el conteo automático.</p>}<div className="field-pair manual-pair"><div><label htmlFor="manual-weeks">Semanas</label><input id="manual-weeks" type="number" inputMode="numeric" min="0" max="42" placeholder="Ej. 20" value={manualWeeks} onChange={event => { setManualWeeks(event.target.value); setManualReferenceDate(todayValue()); setNeedsManualReset(false); }} /></div><div><label htmlFor="manual-days">Días</label><input id="manual-days" type="number" inputMode="numeric" min="0" max="6" placeholder="0" value={manualDays} onChange={event => { setManualDays(event.target.value); setManualReferenceDate(todayValue()); setNeedsManualReset(false); }} /></div></div></div>}
           {error && <p className="error-message" role="alert">{error}</p>}
           <div className="entry-share"><button className="share-button" type="button" onClick={shareCalculator}><span aria-hidden="true">↗</span> Compartir calculadora</button><span role="status">{shareStatus}</span></div>
         </section>
@@ -155,4 +169,10 @@ export default function App() {
       </>}
     </main>
   </div>;
+}
+
+export default function App() {
+  return new URLSearchParams(window.location.search).get('medico') === '1'
+    ? <Suspense fallback={<p className="doctor-loading">Abriendo seguimiento...</p>}><DoctorTracker /></Suspense>
+    : <PatientApp />;
 }

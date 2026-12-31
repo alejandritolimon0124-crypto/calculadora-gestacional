@@ -95,3 +95,24 @@
 .compare-visual{position:relative;right:auto;bottom:auto;align-self:center;transform:none}
 @media(max-width:760px){.visual-scene{column-gap:8px}.baby-visual{width:min(100%,200px)}}
 @media(max-width:370px){.visual-scene{column-gap:6px}.baby-visual{width:100%}}
+
+@media(max-width:760px){
+  .calculator-home{height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+  .calculator-home .brand-bar{position:relative;flex:none}
+  .calculator-home .main-content{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:10px 0 76px}
+  .calculator-home .page-title{font-size:clamp(23px,6vw,28px);margin-bottom:8px}
+  .calculator-home .main-grid{gap:7px}
+  .calculator-home .entry-card{padding:10px 12px;border-radius:14px}
+  .calculator-home .method-switch{margin-bottom:8px}
+  .calculator-home .entry-share{display:grid;margin-top:8px}
+  .calculator-home .entry-share .share-button{min-height:40px;padding:7px 12px;font-size:14px}
+  .calculator-home .main-content>.share-actions{display:none}
+  .calculator-home .summary-card{min-height:0;padding:4px 12px 12px;border-radius:14px}
+  .calculator-home .visual-scene{height:clamp(125px,25dvh,190px)}
+  .calculator-home .baby-visual{height:100%;width:min(100%,190px)}
+  .calculator-home .compare-visual{width:94px;min-height:94px}
+  .calculator-home .week-display{margin:0 0 4px}
+  .calculator-home .week-display strong{font-size:25px}
+  .calculator-home .fact{min-height:0;padding:7px 10px}
+  .calculator-home .fact strong{font-size:17px;margin-top:2px}
+}

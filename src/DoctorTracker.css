@@ -1,0 +1,42 @@
+.doctor-tracker{min-height:100dvh;background:#edf3f8;color:#183451;font-family:Arial,Helvetica,sans-serif}
+.tracker-header{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#163957;color:#fff;padding:15px max(18px,calc((100vw - 1100px)/2));font-size:14px;font-weight:700}
+.tracker-header a{color:#fff;text-decoration:none}
+.tracker-brand{display:block;width:clamp(115px,28vw,170px);height:auto;background:#fff;border-radius:4px;padding:3px;object-fit:contain}
+.tracker-main{width:min(100% - 32px,1060px);margin:auto;padding:28px 0 60px}
+.tracker-intro{margin-bottom:22px}.tracker-kicker{color:#16798e;font-size:12px;font-weight:800}.tracker-intro h1{font-size:clamp(28px,2.5rem,40px);line-height:1.1;margin:8px 0 9px;color:#103556}.tracker-intro p{margin:0;color:#526a7a;line-height:1.5}
+.tracker-panel,.tracker-patient{background:#fff;border:1px solid #cedce7;border-radius:8px;box-shadow:0 8px 25px #19436b10}
+.tracker-panel{padding:22px}.tracker-panel h2{margin:0 0 18px;font-size:22px;color:#113b61}.tracker-lock{max-width:500px}.tracker-lock p{color:#526a7a;line-height:1.5}
+.tracker-panel form,.tracker-form{display:grid;gap:10px}.tracker-panel label,.tracker-list>label{font-weight:700;font-size:14px}.tracker-panel input,.tracker-list>input{box-sizing:border-box;width:100%;min-height:48px;border:1px solid #b9cedf;border-radius:6px;padding:10px 12px;background:#fff;color:#183451;font-size:16px}.tracker-panel input:focus,.tracker-list>input:focus{outline:2px solid #4597bd;outline-offset:1px}
+.tracker-panel button,.tracker-toolbar button,.tracker-patient button{min-height:44px;border:1px solid #b8ccdb;border-radius:6px;background:#fff;color:#174d77;font-size:14px;font-weight:700;padding:9px 14px;cursor:pointer}.tracker-panel .tracker-primary{background:#185b8e;color:#fff;border-color:#185b8e;box-shadow:0 5px 13px #1f689529}.tracker-file{display:inline-block;margin-top:20px;color:#175b8f;text-decoration:underline;cursor:pointer}.tracker-file input{position:absolute;width:1px;height:1px;opacity:0}
+.tracker-toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:20px 0}.tracker-toolbar strong{font-size:19px}.tracker-toolbar>div{display:flex;flex-wrap:wrap;gap:8px}.tracker-layout{display:grid;grid-template-columns:minmax(260px,320px) 1fr;gap:20px;align-items:start}.tracker-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tracker-pair>div{display:grid;gap:9px}.tracker-list>input{margin:10px 0 12px}.tracker-patient{padding:18px;margin-bottom:10px}.tracker-patient-top{display:flex;justify-content:space-between;align-items:start;gap:12px}.tracker-patient h2{font-size:19px;margin:0;color:#113b61;overflow-wrap:anywhere}.tracker-patient-top strong{color:#087887;white-space:nowrap;font-size:19px}.tracker-patient p{margin:9px 0;color:#4d6171;font-size:14px;line-height:1.4}.tracker-patient-actions{display:flex;gap:8px;margin-top:14px}.tracker-patient-actions button:last-child{color:#a23c4a}.tracker-empty{padding:24px 0;color:#607282}.tracker-note{font-size:13px;color:#587080;line-height:1.5;max-width:720px;margin-top:24px}.tracker-error{padding:12px;border:1px solid #e3aab1;background:#fff4f4;color:#9a273b;border-radius:6px}.doctor-loading{padding:32px;text-align:center;color:#183451}
+@media(max-width:680px){.tracker-main{width:min(100% - 24px,500px);padding-top:20px}.tracker-layout{grid-template-columns:1fr}.tracker-toolbar{align-items:flex-start;flex-direction:column}.tracker-panel{padding:18px}.tracker-patient-top{flex-direction:column;gap:6px}}
+
+.doctor-tracker{background:linear-gradient(145deg,#e7f3fa 0%,#f6fbff 48%,#e9f1f8 100%);font-family:'DM Sans',Arial,sans-serif}
+.tracker-header{background:linear-gradient(105deg,#0b2947,#13527a);box-shadow:0 6px 24px #0b294726}
+.tracker-header a{display:inline-flex;align-items:center;min-height:40px;font-weight:700}
+.tracker-intro{padding:4px 0 14px;border-bottom:1px solid #bad1df}
+.tracker-kicker{color:#087b93;letter-spacing:1.5px}
+.tracker-intro h1{font-family:Fraunces,Georgia,serif;letter-spacing:0;font-weight:600;color:#0b2947}
+.tracker-panel,.tracker-patient{border-color:#bfd4e3;box-shadow:0 10px 26px #103b5c14,0 1px 2px #103b5c12}
+.tracker-panel{background:linear-gradient(160deg,#fff 0%,#f7fbfe 100%)}
+.tracker-panel h2{font-family:Fraunces,Georgia,serif;font-weight:600}
+.tracker-panel input,.tracker-list>input{border-color:#aac8da;box-shadow:inset 0 1px 2px #123d5710}
+.tracker-panel button,.tracker-toolbar button,.tracker-patient button{transition:background .15s ease,transform .15s ease,box-shadow .15s ease}
+.tracker-panel button:active,.tracker-toolbar button:active,.tracker-patient button:active{transform:translateY(1px)}
+.tracker-panel .tracker-primary{background:linear-gradient(110deg,#176da2,#0d456e);border-color:#0d456e;box-shadow:0 7px 16px #0d456e33}
+.tracker-toolbar{border-bottom:1px solid #c7dce8;padding-bottom:12px}
+.tracker-patient{border-left:4px solid #20a4b9}
+.tracker-patient-top strong{color:#087c99}
+@media(max-width:680px){
+  .doctor-tracker{height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+  .tracker-header{flex:none;padding:8px 14px}
+  .tracker-main{width:min(100% - 28px,500px);flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:14px 0 16px}
+  .tracker-intro{margin-bottom:14px}
+  .tracker-intro h1{font-size:30px;margin:4px 0 0}
+  .tracker-panel{padding:16px}
+  .tracker-panel h2{font-size:21px;margin-bottom:10px}
+  .tracker-lock p{margin:0 0 12px;font-size:14px}
+  .tracker-toolbar{margin:0 0 12px;align-items:center;flex-direction:row;flex-wrap:wrap}
+  .tracker-toolbar strong{font-size:17px}
+  .tracker-layout{gap:12px}
+}

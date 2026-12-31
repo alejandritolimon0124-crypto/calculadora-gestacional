@@ -1,0 +1,35 @@
+.tracker-views,.clinical-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin}
+.tracker-views{margin:0 0 14px;border-bottom:1px solid #b9d1df}
+.tracker-views button,.clinical-tabs button{flex:none;border:0;background:transparent;color:#486981;padding:11px 15px;font-size:14px;font-weight:750;cursor:pointer}
+.tracker-views button[aria-selected=true],.clinical-tabs button[aria-selected=true]{color:#07587f;border-bottom:3px solid #15a0bf}
+.clinical-tools{padding:18px;background:#fff;border:1px solid #bfd4e3;border-radius:8px;box-shadow:0 10px 26px #103b5c14}
+.clinical-tabs{border-bottom:1px solid #d1e1eb;margin:-6px -4px 18px}
+.clinical-age,.clinical-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.clinical-age{max-width:270px}
+.clinical-tools label{display:grid;gap:6px;color:#284b63;font-size:14px;font-weight:700;min-width:0}
+.clinical-tools input,.clinical-tools select{width:100%;height:44px;border:1px solid #b7ccda;border-radius:6px;background:#fff;color:#123f61;padding:7px 10px;font-size:16px}
+.clinical-tools input:focus-visible,.clinical-tools select:focus-visible,.clinical-tools button:focus-visible{outline:2px solid #168eb0;outline-offset:2px}
+.clinical-range{display:flex;justify-content:space-between;align-items:baseline;gap:12px;background:#e8f5fa;border-left:4px solid #1b9abd;padding:12px 14px;margin:8px 0 16px;color:#174f6c}
+.clinical-range strong{font-size:21px;color:#0b3e60}
+.clinical-reference-table{max-width:100%;overflow-x:auto;margin:12px 0 16px}
+.clinical-reference-table table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;white-space:nowrap}
+.clinical-reference-table caption{text-align:left;font-weight:700;color:#1c475f;padding:0 0 9px}
+.clinical-reference-table th,.clinical-reference-table td{padding:10px 12px;text-align:left;border-bottom:1px solid #d9e6ee;font-size:14px}
+.clinical-reference-table th{background:#eff6fa;color:#335e76}
+.clinical-position{display:block;padding:10px;color:#0c627a;background:#e7f6f5;font-size:14px}
+.clinical-chart{background:#f7fbfe;border:1px solid #e1ecf2;border-radius:6px;padding:10px 4px 6px;margin:12px 0 16px}
+.clinical-chart svg{display:block;width:100%;height:auto}
+.clinical-chart svg text{font:12px 'DM Sans',Arial,sans-serif;fill:#5b7788}
+.clinical-chart>span{display:block;text-align:center;color:#6b8290;font-size:12px}
+.clinical-save{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:10px;border-top:1px solid #d8e6ee;padding-top:16px}
+.clinical-save button{min-height:44px;padding:9px 14px;border:0;border-radius:6px;background:#0e618e;color:#fff;font-weight:750;cursor:pointer}
+.clinical-save button:disabled{opacity:.45;cursor:not-allowed}
+.clinical-delete{width:32px;height:32px;border:1px solid #d9a6ae;border-radius:5px;background:#fff5f6;color:#a33143;font-size:20px;line-height:1;cursor:pointer}
+.clinical-doppler-grid{display:grid;gap:18px}
+.clinical-measure{border-top:1px solid #d8e6ee;padding-top:12px}
+.clinical-measure h3{margin:0 0 8px;color:#0e4162;font-size:19px}
+.clinical-measure p{margin:0 0 10px;font-size:13px;color:#63798a}
+.clinical-source,.clinical-limit{font-size:13px;line-height:1.5;color:#577184;margin:12px 0 0}
+.clinical-source a{color:#086b9d;text-decoration:underline}
+.clinical-limit{padding:12px;background:#f0f6f9;border-left:3px solid #74a7bd}
+@media(max-width:680px){.clinical-tools{padding:13px}.clinical-tabs{margin:0 0 14px}.clinical-tabs button{padding:9px 10px;font-size:13px}.clinical-fields{grid-template-columns:1fr}.clinical-save{grid-template-columns:1fr}.clinical-range{align-items:start;flex-direction:column;gap:4px}.clinical-chart{margin-left:-6px;margin-right:-6px}}
